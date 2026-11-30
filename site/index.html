@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hydra: one terminal per identity</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="description" content="hydra opens Windows terminals inside named environments, each with its own Claude Code, GitHub, git, cloud and AI CLI accounts. Use it from the command line or from hydraui, the desktop app.">
+<meta name="description" content="hydra opens terminals on Windows and macOS inside named environments, each with its own Claude Code, GitHub, git, cloud and AI CLI accounts. Use it from the command line or from hydraui, the desktop app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -24,7 +24,7 @@
 
 <main class="landing">
   <header class="hero">
-    <span class="status">Early release · Windows 11</span>
+    <span class="status">Early release · Windows 11 · macOS (Apple silicon)</span>
     <h1>One terminal per identity.</h1>
     <p class="lede">hydra opens terminals inside named <strong>environments</strong>. Each one has its own Claude Code account, GitHub login, git author and SSH key, cloud logins and secrets. A terminal stays in its environment, and none of them can quietly use another's account. Use it from the <strong>command line</strong>, or from <strong>hydraui</strong>, the desktop app.</p>
     <div class="envs" aria-label="Example environments">
@@ -56,7 +56,7 @@ work-user</pre>
         <ul>
           <li>Folders bound to an environment, with guards that stop the wrong account</li>
           <li>Logins borrowed between environments</li>
-          <li>Secrets from Windows Credential Manager</li>
+          <li>Secrets from Windows Credential Manager or the macOS Keychain</li>
         </ul>
         <a class="more" href="cli.html">CLI guide →</a>
       </article>
@@ -96,16 +96,33 @@ work-user</pre>
 
   <section id="install">
     <h2>Install</h2>
-    <div class="dl-row">
-      <a class="download" href="https://github.com/davojc/hydra/releases/latest/download/hydra-setup.exe" download>Download the installer <span class="dl-version"></span><small>hydra + hydraui</small></a>
-    </div>
     <p>New to hydra? <a href="start.html">Getting started</a> walks you from install to Claude at work in about ten minutes.</p>
-    <p class="portable">Portable: <a href="https://github.com/davojc/hydra/releases/latest/download/hydraui-x86_64-pc-windows-msvc.exe" download>hydraui.exe</a> · <a href="https://github.com/davojc/hydra/releases/latest/download/hydra-x86_64-pc-windows-msvc.exe" download>hydra.exe</a></p>
-    <ul>
-      <li><strong>The installer</strong> puts both apps in <code>%LOCALAPPDATA%\Programs\hydra</code> for you alone, with no admin prompt: hydraui in the Start menu, hydra on your <code>PATH</code>, and <code>hydra init</code> done. Uninstall it from Settings → Apps; your environments in <code>~/.hydra</code> stay.</li>
-      <li><strong>Portable:</strong> single files from the <a href="https://github.com/davojc/hydra/releases/latest">latest release</a>, each with a <code>.sha256</code> beside it. Rename to <code>hydraui.exe</code> / <code>hydra.exe</code> and run from anywhere; put <code>hydra.exe</code> on your <code>PATH</code> and run <code>hydra init</code> yourself.</li>
-      <li><strong>Updates:</strong> hydraui's title bar shows <strong>Update hydra</strong> when a release is out and updates both apps; <code>hydra update</code> updates <code>hydra.exe</code> on its own from the command line.</li>
-    </ul>
+    <div class="platforms">
+      <div class="platform" id="install-mac">
+        <h3>macOS <small>Apple silicon (M1 and later)</small></h3>
+        <p>Paste this into Terminal. It puts <strong>Hydra.app</strong> in <code>~/Applications</code> and <code>hydra</code> on your <code>PATH</code>, with no admin prompt.</p>
+        <div class="cmd"><pre id="mac-cmd">curl -fsSL https://github.com/davojc/hydra/releases/latest/download/install.sh | sh</pre><button type="button" class="copy" data-copy="mac-cmd">Copy</button></div>
+        <p class="portable">Or <a href="https://github.com/davojc/hydra/releases/latest/download/hydra-macos-aarch64.zip" download>download Hydra.app <span class="dl-version"></span></a> as a zip.</p>
+        <ul>
+          <li><strong>The command</strong> checks the download against its <code>.sha256</code>, installs Hydra.app, links <code>~/.local/bin/hydra</code> (adding it to your <code>PATH</code> when needed) and runs <code>hydra init</code>. Run it again to reinstall; your environments in <code>~/.hydra</code> stay.</li>
+          <li><strong>The zip</strong>: hydra isn't notarised by Apple yet, so macOS blocks an app downloaded in a browser the first time. Move Hydra.app to Applications, then Control-click it and choose <strong>Open</strong>, or run <code>xattr -dr com.apple.quarantine ~/Applications/Hydra.app</code>. The command above avoids this.</li>
+          <li><strong>Secrets</strong> are kept in your login Keychain.</li>
+        </ul>
+      </div>
+      <div class="platform" id="install-windows">
+        <h3>Windows <small>Windows 11</small></h3>
+        <div class="dl-row">
+          <a class="download" href="https://github.com/davojc/hydra/releases/latest/download/hydra-setup.exe" download>Download the installer <span class="dl-version"></span><small>hydra + hydraui</small></a>
+        </div>
+        <p class="portable">Portable: <a href="https://github.com/davojc/hydra/releases/latest/download/hydraui-x86_64-pc-windows-msvc.exe" download>hydraui.exe</a> · <a href="https://github.com/davojc/hydra/releases/latest/download/hydra-x86_64-pc-windows-msvc.exe" download>hydra.exe</a></p>
+        <ul>
+          <li><strong>The installer</strong> puts both apps in <code>%LOCALAPPDATA%\Programs\hydra</code> for you alone, with no admin prompt: hydraui in the Start menu, hydra on your <code>PATH</code>, and <code>hydra init</code> done. Uninstall it from Settings → Apps; your environments in <code>~/.hydra</code> stay.</li>
+          <li><strong>Portable:</strong> single files from the <a href="https://github.com/davojc/hydra/releases/latest">latest release</a>, each with a <code>.sha256</code> beside it. Rename to <code>hydraui.exe</code> / <code>hydra.exe</code> and run from anywhere; put <code>hydra.exe</code> on your <code>PATH</code> and run <code>hydra init</code> yourself.</li>
+          <li><strong>Secrets</strong> are kept in Windows Credential Manager.</li>
+        </ul>
+      </div>
+    </div>
+    <p><strong>Updates:</strong> hydraui shows <strong>Update hydra</strong> in its title bar when a release is out and updates both apps; <code>hydra update</code> updates the command line on its own.</p>
   </section>
 
   <footer>hydra · <a href="start.html">Getting started</a> · <a href="cli.html">CLI guide</a> · <a href="app.html">App guide</a> · <a href="https://github.com/davojc/hydra">github.com/davojc/hydra</a></footer>
@@ -127,6 +144,21 @@ work-user</pre>
       for (const el of document.querySelectorAll(".dl-version")) el.textContent = rel.tag_name.replace(/^v/, "");
     })
     .catch(() => {});
+})();
+// On a Mac, the Mac install comes first; everywhere else, Windows does.
+(() => {
+  const mac = /Mac/.test(navigator.platform || navigator.userAgent);
+  const box = document.querySelector(".platforms");
+  if (box && !mac) box.prepend(document.getElementById("install-windows"));
+  for (const b of document.querySelectorAll("button.copy")) {
+    b.addEventListener("click", () => {
+      const text = document.getElementById(b.dataset.copy).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        b.textContent = "Copied";
+        setTimeout(() => (b.textContent = "Copy"), 1500);
+      }).catch(() => {});
+    });
+  }
 })();
 </script>
 </body>

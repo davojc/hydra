@@ -188,3 +188,11 @@ figure.shot figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px
 kbd { font-family: var(--font-mono); font-size: 0.82em; background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
 .portable { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
 .portable a { font-weight: 500; }
+.platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 16px 0 8px; }
+.platform { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 6px; min-width: 0; }
+.platform h3 { margin: 0 0 8px; }
+.platform h3 small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+.cmd { display: flex; align-items: stretch; background: var(--term-bg); color: var(--term-fg); border-radius: 8px; margin: 12px 0 14px; overflow: hidden; }
+.cmd pre { flex: 1; min-width: 0; margin: 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; }
+.cmd .copy { flex: none; border: 0; border-left: 1px solid rgba(255,255,255,.12); background: transparent; color: inherit; font: inherit; font-size: 13px; padding: 0 14px; cursor: pointer; }
+.cmd .copy:hover, .cmd .copy:focus-visible { background: rgba(255,255,255,.08); }

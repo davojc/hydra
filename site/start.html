@@ -54,7 +54,10 @@
 
     <section id="install">
       <h2>1. Install</h2>
-      <p>Download and run the installer. It installs hydraui and the <code>hydra</code> command line for you alone, with no admin prompt, adds hydraui to the Start menu and puts <code>hydra</code> on your <code>PATH</code>.</p>
+      <p><strong>On a Mac</strong> (Apple silicon), paste this into Terminal. It installs <strong>Hydra.app</strong> in <code>~/Applications</code> and puts <code>hydra</code> on your <code>PATH</code>, with no admin prompt:</p>
+      <div class="cmd"><pre>curl -fsSL https://github.com/davojc/hydra/releases/latest/download/install.sh | sh</pre></div>
+      <p>Then open <strong>Hydra</strong> from <code>~/Applications</code> or Spotlight. Git comes with Apple's command line tools (<code>xcode-select --install</code>). Other ways to install are on the <a href="index.html#install">home page</a>.</p>
+      <p><strong>On Windows</strong>, download and run the installer. It installs hydraui and the <code>hydra</code> command line for you alone, with no admin prompt, adds hydraui to the Start menu and puts <code>hydra</code> on your <code>PATH</code>.</p>
       <p><a class="download" href="https://github.com/davojc/hydra/releases/latest/download/hydra-setup.exe" download>Download the installer <span class="dl-version"></span><small>hydra + hydraui</small></a></p>
       <p>Then start <strong>hydraui</strong> from the Start menu. You need Windows 11 and PowerShell 7 (<code>pwsh</code>); Git for Windows if you want bash terminals or git.</p>
     </section>
